@@ -8,5 +8,6 @@ import { UserEntity } from './entities/user.entity';
   controllers: [UsersController],
   imports: [TypeOrmModule.forFeature([UserEntity])],
   providers: [UsersService],
+  exports: [TypeOrmModule],
 })
 export class UserModule {}

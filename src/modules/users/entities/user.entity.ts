@@ -16,8 +16,28 @@ export class UserEntity {
   @Column({ unique: true })
   email: string;
 
+  @ApiProperty({ example: '01214745841' })
+  @Column({ unique: true, nullable: true })
+  mobile: string;
+
+  @ApiProperty({ example: 'Md. Shamim Hossain' })
+  @Column({ type: 'varchar', nullable: true })
+  first_name?: string;
+
+  @ApiProperty({ example: 'Hossain' })
+  @Column({ type: 'varchar', nullable: true })
+  last_name?: string;
+
+  @ApiProperty({ example: 'Dhaka, Bangladesh' })
+  @Column({ type: 'varchar', nullable: true })
+  address?: string;
+
+  @ApiProperty({ example: 'supper_admin' })
+  @Column({ type: 'varchar', nullable: true, default: 'customer' })
+  role?: string;
+
   @ApiProperty({ example: 'hashedpassword' })
-  @Column()
+  @Column({ type: 'varchar' })
   password: string;
 
   @CreateDateColumn({ type: 'timestamp' }) // timestamp universally supported
