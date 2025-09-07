@@ -1,6 +1,7 @@
 // src/shared/enums/user-role.enum.ts
 export enum UserRole {
   ADMIN = 'admin',
+  MANAGER = 'manager',
   VENDOR = 'vendor',
   CUSTOMER = 'customer',
   DELIVERY = 'delivery',

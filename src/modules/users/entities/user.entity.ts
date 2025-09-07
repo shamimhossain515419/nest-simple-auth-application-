@@ -6,6 +6,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { UserRole } from 'src/shared/enums/user-role.enum';
 
 @Entity('users')
 export class UserEntity {
@@ -32,9 +33,13 @@ export class UserEntity {
   @Column({ type: 'varchar', nullable: true })
   address?: string;
 
-  @ApiProperty({ example: 'supper_admin' })
-  @Column({ type: 'varchar', nullable: true, default: 'customer' })
-  role?: string;
+  @ApiProperty({ enum: UserRole, example: UserRole.CUSTOMER })
+  @Column({
+    type: 'enum',
+    enum: UserRole,
+    default: UserRole.CUSTOMER,
+  })
+  role: UserRole;
 
   @ApiProperty({ example: 'hashedpassword' })
   @Column({ type: 'varchar' })
