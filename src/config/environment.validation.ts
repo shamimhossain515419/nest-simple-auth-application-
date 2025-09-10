@@ -19,6 +19,8 @@ export default Joi.object({
   MAIL_HOST: Joi.string().required(),
   MAIL_PORT: Joi.number().required(),
   MAIL_SECURE: Joi.string().required(),
-  SMTP_USERNAME: Joi.string().required(),
-  SMTP_PASSWORD: Joi.string().required(),
+  MAIL_USERNAME: Joi.string().required(),
+  MAIL_PASSWORD: Joi.string().required(),
+  MAIL_FROM_ADDRESS: Joi.string().required(),
+  GOOGLE_CLIENT_ID: Joi.string().required(),
 });

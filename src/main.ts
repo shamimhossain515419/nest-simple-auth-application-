@@ -3,6 +3,7 @@ import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { TransformResponseInterceptor } from './shared/interfaces/transform-response.interceptor';
 
 async function bootstrap() {
   // Create the NestJS application instance from the root module (AppModule)
@@ -51,6 +52,7 @@ async function bootstrap() {
   // Middleware placeholder: Cookie Parser (you can add later if required)
 
   app.useGlobalFilters(new AllExceptionsFilter());
+  app.useGlobalInterceptors(new TransformResponseInterceptor());
 
   // Set a global prefix for all API routes → all routes will start with "/api/v1"
   app.setGlobalPrefix('/api/v1');

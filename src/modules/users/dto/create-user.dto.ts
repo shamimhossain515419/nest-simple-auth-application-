@@ -8,8 +8,9 @@ export class RegisterUserDto {
 
   @ApiProperty({ example: 'strongPassword123' })
   @IsString()
+  @IsOptional()
   @MinLength(6)
-  password: string;
+  password?: string;
 
   @ApiProperty({ example: 'Md. Shamim ' })
   @IsString()

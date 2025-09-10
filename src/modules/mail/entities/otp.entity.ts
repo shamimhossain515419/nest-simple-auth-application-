@@ -14,14 +14,11 @@ export class OTP {
   @PrimaryGeneratedColumn('increment', { type: 'bigint' })
   id: number;
 
-  @Column({
-    type: 'bigint',
-    nullable: true,
-  })
+  @Column({ type: 'varchar', length: 255, nullable: true })
   email?: string;
 
   @Column({
-    type: 'bigint',
+    type: 'varchar',
     nullable: true,
   })
   mobile?: string;
@@ -39,6 +36,7 @@ export class OTP {
   @Column({
     type: 'int',
     nullable: false,
+    default: 0,
   })
   attempt: number;
 

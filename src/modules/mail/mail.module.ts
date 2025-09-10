@@ -8,6 +8,7 @@ import { OTP } from './entities/otp.entity';
 @Module({
   controllers: [MailController],
   imports: [TypeOrmModule.forFeature([OTP])],
-  providers: [MailService, MailTransporter],
+  providers: [MailService, MailTransporter, TypeOrmModule],
+  exports: [MailService],
 })
 export class MailModule {}
